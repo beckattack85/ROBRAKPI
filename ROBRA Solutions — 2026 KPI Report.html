@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROBRA Solutions — 2026 KPI Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #0F1F3D;
+    --navy2:     #1A2B4A;
+    --navy3:     #243656;
+    --teal:      #0D9488;
+    --teal2:     #14B8A6;
+    --teal3:     #99F6E4;
+    --gold:      #F59E0B;
+    --gold2:     #FDE68A;
+    --red:       #EF4444;
+    --red2:      #FEE2E2;
+    --green:     #10B981;
+    --green2:    #D1FAE5;
+    --slate:     #475569;
+    --slate2:    #94A3B8;
+    --white:     #FFFFFF;
+    --offwhite:  #F8FAFC;
+    --border:    #E2E8F0;
+    --pending:   #7C3AED;
+    --pending2:  #EDE9FE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0a1628;
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* ── TAB NAV ─────────────────────────────────── */
+  .tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    border-bottom: 2px solid var(--teal);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    gap: 0;
+  }
+  .tab-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--teal2);
+    margin-right: 2rem;
+    padding: 1rem 0;
+    white-space: nowrap;
+  }
+  .tab-logo span { color: var(--white); }
+  .tab-btn {
+    padding: 1rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: var(--slate2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--white); }
+  .tab-btn.active {
+    color: var(--teal2);
+    border-bottom-color: var(--teal2);
+  }
+  .tab-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: var(--teal);
+    color: white;
+  }
+  .tab-badge.pending { background: var(--pending); }
+  .tab-badge.complete { background: var(--green); }
+
+  /* ── PAGE ────────────────────────────────────── */
+  .page { display: none; padding: 2rem; max-width: 1400px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* ── HERO BANNER ─────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 50%, #1a3a5c 100%);
+    border: 1px solid var(--navy3);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(13,148,136,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 4px;
+    line-height: 1;
+    color: var(--white);
+  }
+  .hero-title span { color: var(--teal2); }
+  .hero-subtitle {
+    font-size: 0.85rem;
+    color: var(--slate2);
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero-period {
+    background: var(--teal);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1.2rem;
+    border-top: 3px solid var(--teal);
+  }
+  .hero-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--teal2);
+    line-height: 1;
+  }
+  .hero-stat-lbl {
+    font-size: 0.7rem;
+    color: var(--slate2);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 0.3rem;
+  }
+
+  /* ── SECTION ─────────────────────────────────── */
+  .section {
+    margin-bottom: 2rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-icon {
+    width: 32px; height: 32px;
+    background: var(--teal);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--navy3), transparent);
+  }
+
+  /* ── KPI CARDS ───────────────────────────────── */
+  .kpi-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .kpi-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .kpi-card {
+    background: var(--navy2);
+    border: 1px solid var(--navy3);
+    border-radius: 12px;
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .kpi-card.teal::before  { background: var(--teal); }
+  .kpi-card.gold::before  { background: var(--gold); }
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-card.red::before   { background: var(--red); }
+  .kpi-card.purple::before{ background: var(--pending); }
+
+  .kpi-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .kpi-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .kpi-card.teal  .kpi-value { color: var(--teal2); }
+  .kpi-card.gold  .kpi-value { color: var(--gold); }
+  .kpi-card.green .kpi-value { color: var(--green); }
+  .kpi-card.red   .kpi-value { color: var(--red); }
+  .kpi-card.purple .kpi-value{ color: #A78BFA; }
+
+  .kpi-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--slate2);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: var(--slate2);
+    font-style: italic;
+  }
+  .kpi-sub.good  { color: var(--green); }
+  .kpi-sub.warn  { color: var(--gold); }
+  .kpi-sub.bad   { color: var(--red); }
+  .kpi-sub.info  { color: var(--teal2); }
+
+  /* ── PENDING CARD ────────────────────────────── */
+  .kpi-card.pending-card {
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(124,58,237,0.04),
+      rgba(124,58,237,0.04) 10px,
+      rgba(124,58,237,0.01) 10px,
+      rgba(124,58,237,0.01) 20px
+    );
+    border: 1px dashed rgba(124,58,237,0.4);
+  }
+  .kpi-card.pending-card::before { background: var(--pending); opacity: 0.5; }
+  .kpi-card.pending-card .kpi-value { color: rgba(167,139,250,0.5); }
+  .pending-badge {
+    display: inline-block;
+    background: var(--pending);
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── TWO-COL LAYOUT ──────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+  .col-60-40 { display: grid; grid-template-columns: 60% 38%; gap: 2%; }
+
+  /* ── PANEL ───────────────────────────────────── */
+  .panel {
+    background: var(--navy2);
+    border: 1px solid var(--navy3);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .panel-header {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .panel-header.teal  { background: var(--teal); }
+  .panel-header.navy  { background: var(--navy3); }
+  .panel-header.green { background: var(--green); }
+  .panel-header.red   { background: var(--red); }
+  .panel-header.gold  { background: var(--gold); color: var(--navy); }
+  .panel-header.purple{ background: var(--pending); }
+  .panel-body { padding: 1.2rem; }
+
+  /* ── TABLE ───────────────────────────────────── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .data-table th {
+    background: var(--navy3);
+    color: var(--slate2);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .data-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--slate2);
+    vertical-align: middle;
+  }
+  .data-table td.primary { color: var(--white); font-weight: 600; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .chip.green  { background: var(--green2); color: #065F46; }
+  .chip.red    { background: var(--red2); color: #991B1B; }
+  .chip.gold   { background: #FEF3C7; color: #92400E; }
+  .chip.teal   { background: #CCFBF1; color: #0F766E; }
+  .chip.gray   { background: rgba(255,255,255,0.08); color: var(--slate2); }
+  .chip.purple { background: var(--pending2); color: #5B21B6; }
+
+  /* ── FUNNEL ──────────────────────────────────── */
+  .funnel { display: flex; flex-direction: column; gap: 4px; }
+  .funnel-bar {
+    height: 42px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: white;
+    justify-content: space-between;
+    transition: opacity 0.2s;
+  }
+  .funnel-bar:hover { opacity: 0.9; }
+  .funnel-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+
+  /* ── MOVEMENT LIST ───────────────────────────── */
+  .movement-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.82rem;
+  }
+  .movement-item:last-child { border-bottom: none; }
+  .movement-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .movement-dot.green { background: var(--green); }
+  .movement-dot.red   { background: var(--red); }
+
+  /* ── INSIGHT CARDS ───────────────────────────── */
+  .insight {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid;
+    margin-bottom: 0.75rem;
+  }
+  .insight:last-child { margin-bottom: 0; }
+  .insight.green { background: rgba(16,185,129,0.07); border-color: rgba(16,185,129,0.2); }
+  .insight.red   { background: rgba(239,68,68,0.07); border-color: rgba(239,68,68,0.2); }
+  .insight.gold  { background: rgba(245,158,11,0.07); border-color: rgba(245,158,11,0.2); }
+  .insight.teal  { background: rgba(13,148,136,0.07); border-color: rgba(13,148,136,0.2); }
+  .insight-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+  .insight-title { font-size: 0.82rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem; }
+  .insight-body  { font-size: 0.78rem; color: var(--slate2); line-height: 1.5; }
+
+  /* ── PROGRESS BAR ────────────────────────────── */
+  .progress-row { margin-bottom: 1rem; }
+  .progress-header { display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.78rem; }
+  .progress-label { color: var(--white); font-weight: 500; }
+  .progress-vals  { font-family: 'DM Mono', monospace; color: var(--slate2); font-size: 0.72rem; }
+  .progress-track {
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+  .progress-fill.green { background: var(--green); }
+  .progress-fill.gold  { background: var(--gold); }
+  .progress-fill.red   { background: var(--red); }
+  .progress-fill.teal  { background: var(--teal); }
+
+  /* ── VTO SCORECARD ───────────────────────────── */
+  .rock-row {
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    gap: 1rem;
+    font-size: 0.82rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .rock-name { flex: 1; color: var(--white); font-weight: 500; }
+  .rock-target { font-family: 'DM Mono', monospace; color: var(--slate2); font-size: 0.75rem; width: 55px; text-align: center; }
+  .rock-current{ font-family: 'DM Mono', monospace; font-weight: 700; font-size: 0.85rem; width: 55px; text-align: center; }
+  .rock-delta  { font-family: 'DM Mono', monospace; font-size: 0.8rem; width: 60px; text-align: right; font-weight: 700; }
+  .rock-delta.good { color: var(--green); }
+  .rock-delta.warn { color: var(--gold); }
+  .rock-delta.bad  { color: var(--red); }
+
+  /* ── INSURANCE CLINIC CARDS ──────────────────── */
+  .ins-card {
+    background: var(--navy2);
+    border: 1px solid var(--navy3);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .ins-card-header {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ins-card-body { padding: 1rem; }
+  .ins-item {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.3rem 0;
+    font-size: 0.8rem;
+    color: var(--slate2);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .ins-item:last-child { border-bottom: none; }
+  .ins-item .dot { color: var(--teal2); margin-top: 2px; flex-shrink: 0; }
+  .ins-highlight {
+    background: rgba(13,148,136,0.1);
+    border: 1px solid rgba(13,148,136,0.25);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.82rem;
+  }
+  .ins-highlight-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--teal2);
+    line-height: 1;
+  }
+  .ins-highlight-lbl { font-size: 0.7rem; color: var(--slate2); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── STRATEGY CARDS ──────────────────────────── */
+  .strategy-card {
+    background: var(--navy2);
+    border: 1px solid var(--navy3);
+    border-radius: 12px;
+    padding: 1.2rem;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .strategy-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+  }
+  .strategy-card.red::before    { background: var(--red); }
+  .strategy-card.green::before  { background: var(--green); }
+  .strategy-card.gold::before   { background: var(--gold); }
+  .strategy-card.teal::before   { background: var(--teal); }
+  .strategy-card.purple::before { background: var(--pending); }
+  .strategy-card.navy::before   { background: var(--navy3); }
+
+  .strategy-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+  .strategy-title { font-weight: 700; font-size: 0.88rem; color: var(--white); }
+  .strategy-owner {
+    background: rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.65rem;
+    color: var(--slate2);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .strategy-body { font-size: 0.8rem; color: var(--slate2); line-height: 1.6; }
+
+  /* ── WELLNESS PIPELINE ───────────────────────── */
+  .event-status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.8rem;
+  }
+  .event-status:last-child { border-bottom: none; }
+  .event-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    line-height: 1;
+    width: 36px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .event-info { flex: 1; }
+  .event-title { color: var(--white); font-weight: 600; font-size: 0.8rem; }
+  .event-sub   { color: var(--slate2); font-size: 0.72rem; margin-top: 1px; }
+
+  /* ── FEB STATUS BANNER ───────────────────────── */
+  .feb-banner {
+    background: linear-gradient(135deg, #1e1256 0%, #2d1b6b 100%);
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .feb-banner-icon { font-size: 2rem; }
+  .feb-banner-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 3px; color: #A78BFA; }
+  .feb-banner-sub { font-size: 0.8rem; color: var(--slate2); margin-top: 0.2rem; }
+  .feb-banner-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+
+  /* ── ALERT BOX ───────────────────────────────── */
+  .alert {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .alert.warn  { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); color: #FDE68A; }
+  .alert.info  { background: rgba(13,148,136,0.1); border: 1px solid rgba(13,148,136,0.25); color: var(--teal3); }
+  .alert.error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); color: #FCA5A5; }
+  .alert-icon  { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── SCROLLBAR ───────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--navy3); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    .kpi-grid-4, .kpi-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .two-col, .three-col, .col-60-40 { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TAB BAR -->
+<nav class="tab-bar">
+  <div class="tab-logo"><span>ROBRA</span> SOLUTIONS</div>
+  <button class="tab-btn active" onclick="showTab('jan')">January 2026 <span class="tab-badge complete">COMPLETE</span></button>
+  <button class="tab-btn" onclick="showTab('feb')">February 2026 <span class="tab-badge pending">IN PROGRESS</span></button>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- JANUARY PAGE -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="page-jan" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">JANUARY <span>2026</span></div>
+        <div class="hero-subtitle">Monthly KPI Report &nbsp;·&nbsp; Internal Leadership &nbsp;·&nbsp; Confidential</div>
+      </div>
+      <div class="hero-period">PERFORMANCE PERIOD: JAN 1 – 31, 2026</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">15</div>
+        <div class="hero-stat-lbl">Active Clients</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">$282K+</div>
+        <div class="hero-stat-lbl">Portfolio LTV</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">11x</div>
+        <div class="hero-stat-lbl">Top Clinic ROI</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">$100K+</div>
+        <div class="hero-stat-lbl">Insurance Rebilled</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT PORTFOLIO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">👥</div>
+      <div class="section-title">Client Portfolio</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:1.5rem">
+      <div class="kpi-card teal">
+        <span class="kpi-icon">🏢</span>
+        <div class="kpi-value">15</div>
+        <div class="kpi-label">Active Clients</div>
+        <div class="kpi-sub info">Jan 2026 portfolio</div>
+      </div>
+      <div class="kpi-card green">
+        <span class="kpi-icon">➕</span>
+        <div class="kpi-value">7</div>
+        <div class="kpi-label">New Clients Added</div>
+        <div class="kpi-sub good">Q1 2026 onboarding wave</div>
+      </div>
+      <div class="kpi-card red">
+        <span class="kpi-icon">➖</span>
+        <div class="kpi-value">2</div>
+        <div class="kpi-label">Clients Lost</div>
+        <div class="kpi-sub bad">VTO goal: 0 — see details below</div>
+      </div>
+      <div class="kpi-card gold">
+        <span class="kpi-icon">💰</span>
+        <div class="kpi-value">$282K+</div>
+        <div class="kpi-label">Total Portfolio LTV</div>
+        <div class="kpi-sub warn">All active clients combined</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header green">✅ &nbsp;Clients Added — Q1 2026</div>
+        <div class="panel-body">
+          <div class="movement-item"><div class="movement-dot green"></div><div><strong style="color:white">Family Chiropractic</strong><div style="font-size:0.72rem;color:var(--slate2)">New onboard — Jan 2026</div></div></div>
+          <div class="movement-item"><div class="movement-dot green"></div><div><strong style="color:white">HealthSource of Franklin</strong><div style="font-size:0.72rem;color:var(--slate2)">New onboard — Jan 2026</div></div></div>
+          <div class="movement-item"><div class="movement-dot green"></div><div><strong style="color:white">HSC – Hermitage</strong><div style="font-size:0.72rem;color:var(--slate2)">New onboard — Jan 2026</div></div></div>
+          <div class="movement-item"><div class="movement-dot green"></div><div><strong style="color:white">HSC – Maryland Farms</strong><div style="font-size:0.72rem;color:var(--slate2)">New onboard — Jan 2026</div></div></div>
+          <div class="movement-item"><div class="movement-dot green"></div><div><strong style="color:white">HSC – Murfreesboro</strong><div style="font-size:0.72rem;color:var(--slate2)">New onboard — Jan 2026</div></div></div>
+          <div class="movement-item"><div class="movement-dot green"></div><div><strong style="color:white">Perpetual Health</strong><div style="font-size:0.72rem;color:var(--slate2)">New onboard — Q1 2026</div></div></div>
+          <div class="movement-item"><div class="movement-dot green"></div><div><strong style="color:white">Spine and Sports</strong><div style="font-size:0.72rem;color:var(--slate2)">New onboard — Q1 2026</div></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header red">🔴 &nbsp;Clients Lost — Q1 2026</div>
+        <div class="panel-body">
+          <div class="alert error"><span class="alert-icon">⚠️</span><div>2 clients lost in Q1 per VTO scorecard. Confirm specific clinic names with leadership for reporting accuracy.</div></div>
+          <div class="alert warn"><span class="alert-icon">📌</span>VTO Rock: "ROBRA Solutions Lost Clinic" — Goal: 0 &nbsp;·&nbsp; Actual: 2 &nbsp;·&nbsp; Delta: <strong>-2</strong> &nbsp;·&nbsp; <em>Made Ya Skinny + New Life remain active.</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LTV Table -->
+    <div class="panel" style="margin-top:1.5rem">
+      <div class="panel-header teal">📊 &nbsp;Top Active Clients by Lifetime Value</div>
+      <div class="panel-body" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Client</th><th>Start Date</th><th>Tenure</th><th>Avg Monthly</th><th>Lifetime Value</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="primary">Ascend</td><td>Jul 2024</td><td>~19 mo</td><td>—</td><td style="color:var(--teal2);font-weight:700">$76,596</td><td><span class="chip green">Active</span></td></tr>
+            <tr><td class="primary">Beacon Chiropractic</td><td>Nov 2024</td><td>15 mo</td><td>$3,510</td><td style="color:var(--teal2);font-weight:700">$52,657</td><td><span class="chip green">Active</span></td></tr>
+            <tr><td class="primary">Zenyth Chiropractic</td><td>Feb 2025</td><td>12 mo</td><td>$3,581</td><td style="color:var(--teal2);font-weight:700">$42,967</td><td><span class="chip teal">⭐ Top Performer</span></td></tr>
+            <tr><td class="primary">100% Gainesville</td><td>May 2025</td><td>9 mo</td><td>$3,628</td><td style="color:var(--teal2);font-weight:700">$32,648</td><td><span class="chip green">Active</span></td></tr>
+            <tr><td class="primary">100% Des Peres</td><td>May 2025</td><td>9 mo</td><td>$2,778</td><td style="color:var(--teal2);font-weight:700">$25,002</td><td><span class="chip green">Active</span></td></tr>
+            <tr><td class="primary">Philadelphia Laser</td><td>Sep 2025</td><td>5 mo</td><td>$2,616</td><td style="color:var(--teal2);font-weight:700">$13,079</td><td><span class="chip gold">Data Gap</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- NP SCHEDULING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📅</div>
+      <div class="section-title">New Patient Scheduling</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:1.5rem">
+      <div class="kpi-card teal">
+        <span class="kpi-icon">📞</span>
+        <div class="kpi-value">2,239</div>
+        <div class="kpi-label">Total Dials (Portfolio)</div>
+        <div class="kpi-sub info">Across all clinics</div>
+      </div>
+      <div class="kpi-card green">
+        <span class="kpi-icon">🗓️</span>
+        <div class="kpi-value">104</div>
+        <div class="kpi-label">NP Scheduled</div>
+        <div class="kpi-sub good">Portfolio total</div>
+      </div>
+      <div class="kpi-card gold">
+        <span class="kpi-icon">🚶</span>
+        <div class="kpi-value">67</div>
+        <div class="kpi-label">Patients Showed</div>
+        <div class="kpi-sub warn">64% show rate (top 2 clinics)</div>
+      </div>
+      <div class="kpi-card green">
+        <span class="kpi-icon">💵</span>
+        <div class="kpi-value">$39K+</div>
+        <div class="kpi-label">Care Plans (Not Final)</div>
+        <div class="kpi-sub warn">⚠ Not all data updated — verify</div>
+      </div>
+    </div>
+
+    <!-- Clinic Table -->
+    <div class="panel" style="margin-bottom:1.5rem">
+      <div class="panel-header navy">📋 &nbsp;January 2026 — Clinic-by-Clinic Performance</div>
+      <div class="panel-body" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr><th>Clinic</th><th>Dials</th><th>Pitched</th><th>NP Sched</th><th>Showed</th><th>Show Rate</th><th>Care Plans</th><th>ROI</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="primary">🏆 Zenyth Chiropractic</td>
+              <td>912</td><td>83</td><td>63</td><td>45</td>
+              <td style="color:var(--green);font-weight:700">71.4%</td>
+              <td style="color:var(--teal2);font-weight:700">$27,858</td>
+              <td style="color:var(--green);font-weight:700">11x</td>
+              <td><span class="chip green">Top Performer</span></td>
+            </tr>
+            <tr>
+              <td class="primary">100% Gainesville</td>
+              <td>691</td><td>~40</td><td>30</td><td>19</td>
+              <td style="color:var(--green)">63%</td>
+              <td style="color:var(--teal2);font-weight:700">$11,265</td>
+              <td style="color:var(--green)">9.7x</td>
+              <td><span class="chip green">Strong</span></td>
+            </tr>
+            <tr>
+              <td class="primary">Philadelphia Laser</td>
+              <td>340</td><td>~18</td><td>6</td><td>3</td>
+              <td>50%</td>
+              <td style="color:var(--gold)">$0 ⚠</td>
+              <td>—</td>
+              <td><span class="chip gold">Data Gap</span></td>
+            </tr>
+            <tr>
+              <td class="primary">100% Des Peres</td>
+              <td>167</td><td>~12</td><td>5</td><td>3</td>
+              <td>45%</td>
+              <td style="color:var(--gold)">$0 ⚠</td>
+              <td>—</td>
+              <td><span class="chip gold">Data Gap</span></td>
+            </tr>
+            <tr>
+              <td class="primary">Made Ya Skinny</td>
+              <td>111</td><td>0</td><td>0</td><td>0</td>
+              <td style="color:var(--gold)">0%</td>
+              <td><span class="chip purple">Pending</span></td>
+              <td>—</td>
+              <td><span class="chip gold">Needs Review</span></td>
+            </tr>
+            <tr>
+              <td class="primary">HSC-Franklin (new)</td>
+              <td>18</td><td>5</td><td>0</td><td>0</td>
+              <td>—</td><td>$0</td><td>—</td>
+              <td><span class="chip teal">Onboarding</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Zenyth Funnel + Insights -->
+    <div class="col-60-40">
+      <div>
+        <div class="panel">
+          <div class="panel-header teal">🏆 &nbsp;Zenyth Chiropractic — January Conversion Funnel</div>
+          <div class="panel-body">
+            <div class="funnel">
+              <div class="funnel-bar" style="background:var(--navy3);width:100%">
+                <span>912 Dials</span><span class="funnel-pct">100%</span>
+              </div>
+              <div class="funnel-bar" style="background:var(--teal);width:92%">
+                <span>83 Pitched</span><span class="funnel-pct">9.1%</span>
+              </div>
+              <div class="funnel-bar" style="background:var(--green);width:76%">
+                <span>63 NP Scheduled</span><span class="funnel-pct">6.9%</span>
+              </div>
+              <div class="funnel-bar" style="background:var(--gold);width:56%">
+                <span>45 Showed</span><span class="funnel-pct">71.4% show rate</span>
+              </div>
+              <div class="funnel-bar" style="background:#B45309;width:40%">
+                <span>$27,858 Care Plans</span><span class="funnel-pct">11x ROI</span>
+              </div>
+            </div>
+            <div style="margin-top:1rem;padding:0.8rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:8px;font-size:0.78rem;color:var(--teal3)">
+              💡 <strong>Cost per NP Scheduled: $40.14</strong> — Zenyth is the #1 performer in the entire ROBRA portfolio. This is the benchmark playbook.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="insight green">
+          <div class="insight-icon">🏆</div>
+          <div><div class="insight-title">Zenyth: Document the Playbook</div><div class="insight-body">Jan's 11x ROI is proof of concept. Capture the workflow end-to-end and deploy to all new onboards.</div></div>
+        </div>
+        <div class="insight gold">
+          <div class="insight-icon">⚠️</div>
+          <div><div class="insight-title">Care Plan Data Not Fully Updated</div><div class="insight-body">Care plan revenue figures are not confirmed final across all clinics. Numbers shown reflect available tracker data — verify with each clinic before reporting as final.</div></div>
+        </div>
+        <div class="insight gold">
+          <div class="insight-icon">🔍</div>
+          <div><div class="insight-title">Made Ya Skinny: 0 Conversions in Jan</div><div class="insight-body">111 dials logged, 0 pitched, 0 scheduled. Active client — needs account review to understand what's blocking conversion.</div></div>
+        </div>
+        <div class="insight teal">
+          <div class="insight-icon">📈</div>
+          <div><div class="insight-title">Feb Labor Costs Missing</div><div class="insight-body">Enter Feb labor costs in all trackers to unlock accurate ROI calculations for the Feb report.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELLNESS EVENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎉</div>
+      <div class="section-title">Wellness Events</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:1.5rem">
+      <div class="kpi-card teal">
+        <span class="kpi-icon">📞</span>
+        <div class="kpi-value">265+</div>
+        <div class="kpi-label">Total Contacts</div>
+        <div class="kpi-sub info">Jan outreach activity</div>
+      </div>
+      <div class="kpi-card green">
+        <span class="kpi-icon">📌</span>
+        <div class="kpi-value">14</div>
+        <div class="kpi-label">Events Booked</div>
+        <div class="kpi-sub good">From Jan outreach</div>
+      </div>
+      <div class="kpi-card gold">
+        <span class="kpi-icon">💬</span>
+        <div class="kpi-value">47</div>
+        <div class="kpi-label">Engaged Leads</div>
+        <div class="kpi-sub warn">Interested / follow-up queue</div>
+      </div>
+      <div class="kpi-card teal">
+        <span class="kpi-icon">🏥</span>
+        <div class="kpi-value">7</div>
+        <div class="kpi-label">Clinics Served</div>
+        <div class="kpi-sub info">Active in Jan outreach</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header teal">📋 &nbsp;Events Booked from January Outreach</div>
+        <div class="panel-body" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Business</th><th>Clinic</th><th>Scheduled</th></tr></thead>
+            <tbody>
+              <tr><td class="primary">Ladue Dental Group</td><td>Des Peres</td><td><span class="chip green">Booked</span></td></tr>
+              <tr><td class="primary">SSM Physical Therapy</td><td>Des Peres</td><td><span class="chip green">Booked</span></td></tr>
+              <tr><td class="primary">Gainesville Vet Hospital</td><td>Gainesville</td><td><span class="chip green">Booked</span></td></tr>
+              <tr><td class="primary">Elite Dentistry Gainesville</td><td>Gainesville</td><td><span class="chip green">Booked</span></td></tr>
+              <tr><td class="primary">Gainesville Academy</td><td>Gainesville</td><td><span class="chip green">Booked</span></td></tr>
+              <tr><td class="primary">Mulberry Health Rehab</td><td>New Life</td><td><span class="chip teal">→ March</span></td></tr>
+              <tr><td class="primary">Gentiva Hospice</td><td>New Life</td><td><span class="chip teal">→ March 24</span></td></tr>
+              <tr><td class="primary">Brentwood Dental Group</td><td>New Life</td><td><span class="chip teal">→ Feb</span></td></tr>
+              <tr><td class="primary">Ashton Senior Living</td><td>Gainesville</td><td><span class="chip green">Booked</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="panel-header navy">📊 &nbsp;2026 Event Pipeline Status</div>
+          <div class="panel-body">
+            <div class="event-status"><div class="event-num" style="color:var(--green)">17</div><div class="event-info"><div class="event-title">Completed Events</div><div class="event-sub">Aug 2025 – Feb 2026</div></div></div>
+            <div class="event-status"><div class="event-num" style="color:var(--teal2)">10</div><div class="event-info"><div class="event-title">Booked & Upcoming</div><div class="event-sub">Mar – Aug 2026</div></div></div>
+            <div class="event-status"><div class="event-num" style="color:var(--gold)">4</div><div class="event-info"><div class="event-title">Currently Rescheduling</div><div class="event-sub">Weather + scheduling conflicts</div></div></div>
+            <div class="event-status"><div class="event-num" style="color:var(--red)">3</div><div class="event-info"><div class="event-title">Cancelled</div><div class="event-sub">Low attendance / denied by Dr. Dan</div></div></div>
+            <div class="event-status"><div class="event-num" style="color:var(--slate2)">3</div><div class="event-info"><div class="event-title">Date Negotiations</div><div class="event-sub">Active conversations underway</div></div></div>
+          </div>
+        </div>
+        <div class="alert warn" style="margin-top:1rem"><span class="alert-icon">⛄</span>Jan ice storm impacted 2 events — Snodgrass-King Dental (1/27) and Franklin Dental Care (2/3) moved to rescheduling queue.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSURANCE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🏥</div>
+      <div class="section-title">Insurance Department</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:1.5rem">
+      <div class="kpi-card green">
+        <span class="kpi-icon">📋</span>
+        <div class="kpi-value">$100K+</div>
+        <div class="kpi-label">Rebilled (Custom)</div>
+        <div class="kpi-sub good">Final week of Feb — payments incoming</div>
+      </div>
+      <div class="kpi-card teal">
+        <span class="kpi-icon">📉</span>
+        <div class="kpi-value">$8,783</div>
+        <div class="kpi-label">60-90 Day AR (Custom)</div>
+        <div class="kpi-sub info">Down from $30K+ in November ✅</div>
+      </div>
+      <div class="kpi-card gold">
+        <span class="kpi-icon">⚖️</span>
+        <div class="kpi-value">$8K+</div>
+        <div class="kpi-label">PI Recovered (Des Peres)</div>
+        <div class="kpi-sub warn">+ $8K more incoming</div>
+      </div>
+      <div class="kpi-card green">
+        <span class="kpi-icon">🏦</span>
+        <div class="kpi-value">$1,800+</div>
+        <div class="kpi-label">Medicare Collected (Beacon)</div>
+        <div class="kpi-sub good">Oct–Jan backbill, first 2 weeks</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="ins-card">
+          <div class="ins-card-header" style="background:var(--teal)">
+            <span>Custom Billing</span><span class="chip teal" style="background:rgba(255,255,255,0.2);color:white">🔥 High Impact</span>
+          </div>
+          <div class="ins-card-body">
+            <div class="ins-highlight">
+              <div class="ins-highlight-val">$100K+</div>
+              <div class="ins-highlight-lbl">Corrected claims rebilled — last week of Feb</div>
+            </div>
+            <div class="ins-item"><span class="dot">→</span>60-90 day AR reduced from $30K+ → $8,783</div>
+            <div class="ins-item"><span class="dot">→</span>30-60 day AR: $15K — watching closely</div>
+            <div class="ins-item"><span class="dot">→</span>900+ claims corrected in Office Ally mid-month</div>
+            <div class="ins-item"><span class="dot">→</span>50+ new verifs + 27 existing patient verifs</div>
+            <div class="ins-item"><span class="dot">→</span>Trizetto clearinghouse now live ✅</div>
+            <div class="ins-item"><span class="dot">→</span>ChiroHD settings corrected (was primary denial cause) ✅</div>
+            <div class="ins-item"><span class="dot">→</span>Payments expected to arrive within 15–30 days</div>
+          </div>
+        </div>
+        <div class="ins-card">
+          <div class="ins-card-header" style="background:var(--navy3)">
+            <span>Gainesville — IVFs</span><span class="chip green">No Issues</span>
+          </div>
+          <div class="ins-card-body">
+            <div class="ins-item"><span class="dot">→</span>Sophie completing IVFs within 2–4 hrs of placement</div>
+            <div class="ins-item"><span class="dot">→</span>15–20 min per verif — clean, no issues</div>
+            <div class="ins-item"><span class="dot">→</span>Full workflow: verif + upload + account set + case setup + blue box notes</div>
+            <div class="ins-item"><span class="dot">→</span>0 denials related to IVF inaccuracy</div>
+            <div class="ins-item"><span class="dot">→</span>Service continues through March</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ins-card">
+          <div class="ins-card-header" style="background:var(--navy3)">
+            <span>Beacon Billing</span><span class="chip teal">Building Momentum</span>
+          </div>
+          <div class="ins-card-body">
+            <div class="ins-highlight">
+              <div class="ins-highlight-val">$1,800+</div>
+              <div class="ins-highlight-lbl">Medicare collected in 2 weeks (Oct–Jan backbill)</div>
+            </div>
+            <div class="ins-item"><span class="dot">→</span>Now fully in-network with ASH / FL Blue ✅</div>
+            <div class="ins-item"><span class="dot">→</span>All verifs completing within 24-hour SLA ✅</div>
+            <div class="ins-item"><span class="dot">→</span>ChiroTouch training completed mid-month</div>
+            <div class="ins-item"><span class="dot">→</span>Billing volume picks up significantly in March</div>
+          </div>
+        </div>
+        <div class="ins-card">
+          <div class="ins-card-header" style="background:var(--gold);color:var(--navy)">
+            <span>Des Peres — PI Recovery</span><span class="chip gold" style="background:rgba(0,0,0,0.15);color:white">$16K in Pipeline</span>
+          </div>
+          <div class="ins-card-body">
+            <div class="ins-item"><span class="dot">→</span>Niki recovered $8K+ in PI since December</div>
+            <div class="ins-item"><span class="dot">→</span>Additional $8K in checks incoming next few weeks</div>
+            <div class="ins-item"><span class="dot">→</span>Training paused Feb due to doctor change</div>
+            <div class="ins-item"><span class="dot">→</span>Resumes March: staff training + cash collections systems</div>
+          </div>
+        </div>
+        <div class="alert info"><span class="alert-icon">ℹ️</span><strong>Zenyth:</strong> VA + Medicare accounts corrected and ready to bill. Office Ally issue being resolved with Dr. Charly — in progress.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAATH & SALES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <div class="section-title">PAATH & Sales — VTO Scorecard</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="panel">
+          <div class="panel-header purple">🎯 &nbsp;Q1 2026 Rocks — Goals vs Actuals</div>
+          <div class="panel-body">
+            <div style="display:flex;gap:0.5rem;font-size:0.65rem;color:var(--slate2);font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:0 0.8rem;margin-bottom:0.5rem">
+              <span style="flex:1">Rock</span>
+              <span style="width:55px;text-align:center">Target</span>
+              <span style="width:55px;text-align:center">Current</span>
+              <span style="width:60px;text-align:right">Delta</span>
+            </div>
+            <div class="rock-row"><span class="rock-name">Wholesale Supplement Orders</span><span class="rock-target">13</span><span class="rock-current" style="color:var(--red)">3</span><span class="rock-delta bad">-6</span></div>
+            <div class="rock-row"><span class="rock-name">Net New Patients (250 stretch)</span><span class="rock-target">175</span><span class="rock-current" style="color:var(--red)">10</span><span class="rock-delta bad">-111</span></div>
+            <div class="rock-row"><span class="rock-name">Net New Clinics</span><span class="rock-target">25</span><span class="rock-current" style="color:var(--gold)">5</span><span class="rock-delta bad">-12</span></div>
+            <div class="rock-row"><span class="rock-name">100% Pro Forma Achieved</span><span class="rock-target">100%</span><span class="rock-current" style="color:var(--gold)">69%</span><span class="rock-delta warn">On Track</span></div>
+            <div class="rock-row"><span class="rock-name">VTO Completed</span><span class="rock-target">100%</span><span class="rock-current" style="color:var(--gold)">50%</span><span class="rock-delta bad">-19%</span></div>
+            <div class="rock-row"><span class="rock-name">Complete Case Study — ROBRA</span><span class="rock-target">Done</span><span class="rock-current" style="color:var(--gold)">WIP</span><span class="rock-delta warn">In Progress</span></div>
+            <div class="rock-row"><span class="rock-name">Complete Case Study — PAATH</span><span class="rock-target">Done</span><span class="rock-current" style="color:var(--gold)">WIP</span><span class="rock-delta warn">In Progress</span></div>
+            <div class="rock-row"><span class="rock-name">ROBRA Solutions Lost Clinic</span><span class="rock-target">0</span><span class="rock-current" style="color:var(--red)">2</span><span class="rock-delta bad">+2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel" style="margin-bottom:1rem">
+          <div class="panel-header navy">📈 &nbsp;Sales KPA — Weekly Performance</div>
+          <div class="panel-body">
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Brad — Prospect Connections</span><span class="progress-vals">Peak: 77 / Target: 40/wk</span></div>
+              <div class="progress-track"><div class="progress-fill green" style="width:100%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Brad — Demos Booked</span><span class="progress-vals">Peak: 7 / Target: 5/wk</span></div>
+              <div class="progress-track"><div class="progress-fill green" style="width:100%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Alex — Demos Completed</span><span class="progress-vals">Peak: 6 / Target: 3/wk</span></div>
+              <div class="progress-track"><div class="progress-fill green" style="width:100%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Alex — Net New Clinics Closed</span><span class="progress-vals">Peak: 2 / Target: 2/wk</span></div>
+              <div class="progress-track"><div class="progress-fill teal" style="width:90%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Alex — New Patient Conversions</span><span class="progress-vals">Peak: 8 / Target: 5/wk</span></div>
+              <div class="progress-track"><div class="progress-fill gold" style="width:60%"></div></div>
+            </div>
+            <div class="progress-row" style="margin-bottom:0">
+              <div class="progress-header"><span class="progress-label">Becky — ROBRA Dataset Project</span><span class="progress-vals">Consistent 1/wk</span></div>
+              <div class="progress-track"><div class="progress-fill teal" style="width:80%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header purple">💊 &nbsp;PAATH 2026 North Star Targets</div>
+          <div class="panel-body">
+            <div class="kpi-grid kpi-grid-2" style="gap:0.75rem">
+              <div class="kpi-card teal" style="padding:1rem">
+                <div class="kpi-value" style="font-size:1.6rem">1,575</div>
+                <div class="kpi-label">Enrollment Goal</div>
+                <div class="kpi-sub">Total by Dec 2026</div>
+              </div>
+              <div class="kpi-card gold" style="padding:1rem">
+                <div class="kpi-value" style="font-size:1.3rem">$1.67M</div>
+                <div class="kpi-label">Revenue Target</div>
+                <div class="kpi-sub">Full year 2026</div>
+              </div>
+              <div class="kpi-card green" style="padding:1rem">
+                <div class="kpi-value" style="font-size:1.6rem">$1,058</div>
+                <div class="kpi-label">Avg Rev / Patient</div>
+                <div class="kpi-sub">ARPP target</div>
+              </div>
+              <div class="kpi-card teal" style="padding:1rem">
+                <div class="kpi-value" style="font-size:1.6rem">9%+</div>
+                <div class="kpi-label">Conversion Target</div>
+                <div class="kpi-sub">Monthly minimum</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRATEGY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🚀</div>
+      <div class="section-title">March 2026 — Priorities & Strategy</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="three-col">
+      <div>
+        <div class="strategy-card red">
+          <div class="strategy-top"><div class="strategy-title">🚨 Fix: Net New Clinic Gap</div><div class="strategy-owner">Alex / Brad</div></div>
+          <div class="strategy-body">5 of 25 goal — 17 expected by now. Accelerate demos, tighten follow-up. Brad's prospect connections (77 peak) are working — now convert them.</div>
+        </div>
+        <div class="strategy-card red">
+          <div class="strategy-top"><div class="strategy-title">🔍 Investigate: Feb Show Rate Drop</div><div class="strategy-owner">Becky</div></div>
+          <div class="strategy-body">Zenyth show rate fell from 71.4% (Jan) to 41.9% (Feb) despite more bookings. Audit confirmation process — what changed?</div>
+        </div>
+      </div>
+      <div>
+        <div class="strategy-card green">
+          <div class="strategy-top"><div class="strategy-title">📖 Scale: Zenyth Playbook</div><div class="strategy-owner">Becky</div></div>
+          <div class="strategy-body">Document Jan 2026 workflow end-to-end. Deploy to Gainesville, Beacon, all new onboards. This is ROBRA's proof of concept for investors.</div>
+        </div>
+        <div class="strategy-card gold">
+          <div class="strategy-top"><div class="strategy-title">💵 Capture: $100K+ In Flight</div><div class="strategy-owner">Carole</div></div>
+          <div class="strategy-body">Custom rebill payments arriving 15–30 days. Track all EOBs, flag denials immediately. Des Peres $8K incoming — confirm timeline.</div>
+        </div>
+      </div>
+      <div>
+        <div class="strategy-card purple">
+          <div class="strategy-top"><div class="strategy-title">💊 Close: PAATH Gap (-111 patients)</div><div class="strategy-owner">Becky / Alex</div></div>
+          <div class="strategy-body">10 of 175 NNP goal. Prioritize clinic activation and time-to-first-enrollment. Deploy patient archetype matching + provider scripts.</div>
+        </div>
+        <div class="strategy-card navy">
+          <div class="strategy-top"><div class="strategy-title">📊 Confirm: Care Plan Data</div><div class="strategy-owner">All</div></div>
+          <div class="strategy-body">Care plan revenue not confirmed final across all clinics. Enter Feb labor costs in all trackers, and verify care plan figures with Philly Laser + Des Peres before finalizing ROI.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-jan -->
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- FEBRUARY PAGE -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="page-feb" class="page">
+
+  <!-- FEB STATUS BANNER -->
+  <div class="feb-banner">
+    <div class="feb-banner-icon">🔄</div>
+    <div>
+      <div class="feb-banner-title">February 2026 — Status Report</div>
+      <div class="feb-banner-sub">This report reflects data available as of early March 2026. Placeholders marked below for pending entries.</div>
+      <div class="feb-banner-chips">
+        <span class="chip purple">P&L — Pending</span>
+        <span class="chip purple">Feb Labor Costs — Pending</span>
+        <span class="chip purple">Care Plan Data — Not Fully Updated</span>
+        <span class="chip green">Insurance — Complete</span>
+        <span class="chip green">Wellness Events — Complete</span>
+        <span class="chip green">VTO Scorecard — Complete</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">FEBRUARY <span>2026</span></div>
+        <div class="hero-subtitle">Monthly KPI Report &nbsp;·&nbsp; Internal Leadership &nbsp;·&nbsp; Confidential</div>
+      </div>
+      <div class="hero-period">PERFORMANCE PERIOD: FEB 1 – 28, 2026</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">15</div>
+        <div class="hero-stat-lbl">Active Clients</div>
+      </div>
+      <div class="hero-stat" style="border-top-color:var(--gold)">
+        <div class="hero-stat-val" style="color:var(--gold)">TBD</div>
+        <div class="hero-stat-lbl">Monthly Revenue (P&L Pending)</div>
+      </div>
+      <div class="hero-stat" style="border-top-color:var(--red)">
+        <div class="hero-stat-val" style="color:var(--red)">41.9%</div>
+        <div class="hero-stat-lbl">Zenyth Show Rate ⚠️</div>
+      </div>
+      <div class="hero-stat" style="border-top-color:var(--green)">
+        <div class="hero-stat-val" style="color:var(--green)">$100K+</div>
+        <div class="hero-stat-lbl">Insurance Pipeline (Custom)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NP SCHEDULING FEB -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📅</div>
+      <div class="section-title">New Patient Scheduling — February</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="alert warn" style="margin-bottom:1.5rem"><span class="alert-icon">⚠️</span><strong>February labor costs are missing across most clinic trackers.</strong> This is blocking Cost/NP and ROI calculations. These must be entered to complete this report.</div>
+
+    <div class="panel" style="margin-bottom:1.5rem">
+      <div class="panel-header navy">📋 &nbsp;February 2026 — Clinic-by-Clinic Performance</div>
+      <div class="panel-body" style="padding:0">
+        <table class="data-table">
+          <thead><tr><th>Clinic</th><th>Dials</th><th>NP Sched</th><th>Showed</th><th>Show Rate</th><th>Care Plans</th><th>Labor Cost</th><th>ROI</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="primary">Zenyth Chiropractic</td>
+              <td>973</td><td>74 ↑</td>
+              <td style="color:var(--red);font-weight:700">31 ↓</td>
+              <td style="color:var(--red);font-weight:700">41.9% ⚠</td>
+              <td><span class="chip purple">Pending</span></td>
+              <td><span class="chip purple">Pending</span></td>
+              <td><span class="chip purple">Pending</span></td>
+              <td><span class="chip gold">Investigate</span></td>
+            </tr>
+            <tr>
+              <td class="primary">100% Gainesville</td>
+              <td>692</td><td>31</td><td>19</td><td>61%</td>
+              <td><span class="chip purple">Pending</span></td>
+              <td><span class="chip purple">Pending</span></td>
+              <td><span class="chip purple">Pending</span></td>
+              <td><span class="chip teal">Stable</span></td>
+            </tr>
+            <tr>
+              <td class="primary">Philadelphia Laser</td>
+              <td>339</td><td>6</td><td>3</td><td>50%</td>
+              <td style="color:var(--gold)">$0 ⚠</td>
+              <td><span class="chip purple">Pending</span></td>
+              <td>—</td>
+              <td><span class="chip gold">Data Gap</span></td>
+            </tr>
+            <tr>
+              <td class="primary">100% Des Peres</td>
+              <td>166</td><td>6</td><td>3</td><td>45%</td>
+              <td style="color:var(--gold)">$0 ⚠</td>
+              <td><span class="chip purple">Pending</span></td>
+              <td>—</td>
+              <td><span class="chip gold">Data Gap</span></td>
+            </tr>
+            <tr>
+              <td class="primary">Made Ya Skinny</td>
+              <td>—</td><td>—</td><td>—</td><td>—</td><td><span class="chip purple">Pending</span></td><td>—</td><td>—</td>
+              <td><span class="chip gold">Needs Review</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Zenyth Feb Focus -->
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header gold">⚠️ &nbsp;Zenyth — January vs February Signal</div>
+        <div class="panel-body" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Metric</th><th>January</th><th>February</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td class="primary">Total Dials</td><td>912</td><td>973</td><td style="color:var(--green)">↑ +61</td></tr>
+              <tr><td class="primary">NP Scheduled</td><td>63</td><td>74</td><td style="color:var(--green)">↑ +11</td></tr>
+              <tr><td class="primary">Showed</td><td>45</td><td style="color:var(--red);font-weight:700">31</td><td style="color:var(--red);font-weight:700">↓ -14</td></tr>
+              <tr><td class="primary">Show Rate</td><td style="color:var(--green)">71.4%</td><td style="color:var(--red);font-weight:700">41.9%</td><td style="color:var(--red);font-weight:700">↓ -29.5pts</td></tr>
+              <tr><td class="primary">Care Plans</td><td style="color:var(--teal2)">$27,858</td><td><span class="chip purple">Pending</span></td><td>—</td></tr>
+              <tr><td class="primary">ROI</td><td style="color:var(--green)">11x</td><td><span class="chip purple">Pending</span></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="insight red">
+          <div class="insight-icon">🚨</div>
+          <div><div class="insight-title">Show Rate Dropped 30 Points</div><div class="insight-body">More dials, more bookings — but significantly fewer showed. This is a confirmation process problem, not a lead problem. Audit the week-before and day-before follow-up cadence.</div></div>
+        </div>
+        <div class="insight gold">
+          <div class="insight-icon">🔍</div>
+          <div><div class="insight-title">Questions to Answer</div><div class="insight-body">Did the confirmation call/text cadence change from Jan to Feb? Was there a staffing difference? Were there more last-minute cancellations or no-shows? Weather impact?</div></div>
+        </div>
+        <div class="insight teal">
+          <div class="insight-icon">📋</div>
+          <div><div class="insight-title">Next Step</div><div class="insight-body">Conduct debrief with Zenyth team. Compare January vs February confirmation logs. Document findings and adjust protocol before March bookings begin.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELLNESS EVENTS FEB -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎉</div>
+      <div class="section-title">Wellness Events — February</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header teal">📋 &nbsp;February Events Status</div>
+        <div class="panel-body" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>Business</th><th>Scheduler</th><th>Type</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>1/27 → rescheduled</td><td class="primary">Snodgrass-King Dental</td><td>Christy</td><td>Lunch &amp; Learn</td><td><span class="chip gold">Rescheduling</span></td></tr>
+              <tr><td>2/3 → rescheduled</td><td class="primary">Franklin Dental Care</td><td>Christy</td><td>Lunch &amp; Learn</td><td><span class="chip gold">Rescheduling</span></td></tr>
+              <tr><td>Feb 9</td><td class="primary">Advanced Skin &amp; Laser</td><td>Robin</td><td>Lunch &amp; Learn</td><td><span class="chip green">✅ Complete</span></td></tr>
+              <tr><td>Feb 19</td><td class="primary">Maryland Farms Family Dentist</td><td>Christy</td><td>Lunch &amp; Learn</td><td><span class="chip green">✅ Complete</span></td></tr>
+              <tr><td>Feb 24</td><td class="primary">Brentwood Dental Group</td><td>Christy</td><td>Lunch &amp; Learn</td><td><span class="chip green">✅ Complete</span></td></tr>
+              <tr><td>Feb 26</td><td class="primary">Castle Dental</td><td>Robin</td><td>Lunch &amp; Learn</td><td><span class="chip red">Cancelled</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid kpi-grid-2" style="margin-bottom:1rem">
+          <div class="kpi-card green">
+            <div class="kpi-value">3</div>
+            <div class="kpi-label">Completed in Feb</div>
+          </div>
+          <div class="kpi-card gold">
+            <div class="kpi-value">2</div>
+            <div class="kpi-label">Rescheduled (weather)</div>
+          </div>
+          <div class="kpi-card red">
+            <div class="kpi-value">1</div>
+            <div class="kpi-label">Cancelled</div>
+            <div class="kpi-sub bad">Low participants + conflict</div>
+          </div>
+          <div class="kpi-card teal">
+            <div class="kpi-value">10+</div>
+            <div class="kpi-label">Upcoming Booked</div>
+            <div class="kpi-sub info">March – August 2026</div>
+          </div>
+        </div>
+        <div class="alert warn"><span class="alert-icon">❄️</span>Two events rescheduled due to winter weather. Both in active rescheduling queue with confirmed interest from business partners.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSURANCE FEB -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🏥</div>
+      <div class="section-title">Insurance — February Summary</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="alert info" style="margin-bottom:1.5rem"><span class="alert-icon">✅</span><strong>Insurance is one of the strongest stories in February.</strong> Custom's $100K+ rebill pipeline, Beacon's Medicare momentum, and Des Peres PI recovery all hit in Feb or are arriving imminently.</div>
+
+    <div class="two-col">
+      <div>
+        <div class="ins-card">
+          <div class="ins-card-header" style="background:var(--teal)">
+            <span>Custom Billing — February Breakthrough</span><span class="chip teal" style="background:rgba(255,255,255,0.2);color:white">🔥 Critical Month</span>
+          </div>
+          <div class="ins-card-body">
+            <div class="ins-highlight">
+              <div class="ins-highlight-val">$100K+</div>
+              <div class="ins-highlight-lbl">Rebilled last week of Feb — payments arriving 15-30 days</div>
+            </div>
+            <div class="ins-item"><span class="dot">→</span>Started month unable to use Office Ally — login obtained mid-month</div>
+            <div class="ins-item"><span class="dot">→</span>900+ claims corrected that had not been paid</div>
+            <div class="ins-item"><span class="dot">→</span>60-90 day AR: $30K+ → $8,783 (down from Nov takeover) ✅</div>
+            <div class="ins-item"><span class="dot">→</span>30-60 day AR: $15K — watching closely in March</div>
+            <div class="ins-item"><span class="dot">→</span>Trizetto clearinghouse live ✅ · ChiroHD settings corrected ✅</div>
+            <div class="ins-item"><span class="dot">→</span>Janine approved 20 hrs verif time — team completed all needed verifs on time</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ins-card">
+          <div class="ins-card-header" style="background:var(--navy3)">
+            <span>Beacon Billing</span>
+          </div>
+          <div class="ins-card-body">
+            <div class="ins-item"><span class="dot">→</span>Started month unable to bill/check insurance for Florida Blue</div>
+            <div class="ins-item"><span class="dot">→</span>Mid-month: confirmed in-network with ASH/FL Blue — redid all verifications ✅</div>
+            <div class="ins-item"><span class="dot">→</span>Medicare Oct–Jan backbilled — $1,800+ collected in 2 weeks</div>
+            <div class="ins-item"><span class="dot">→</span>All verifs now within 24-hr SLA ✅ · Billing picks up March</div>
+          </div>
+        </div>
+        <div class="ins-card" style="margin-top:1rem">
+          <div class="ins-card-header" style="background:var(--navy3)">
+            <span>Zenyth Insurance Update</span>
+          </div>
+          <div class="ins-card-body">
+            <div class="ins-item"><span class="dot">→</span>Dr. Charly requested Carole as dedicated insurance lead</div>
+            <div class="ins-item"><span class="dot">→</span>VA + Medicare accounts corrected and ready to bill</div>
+            <div class="ins-item"><span class="dot">→</span>Office Ally issue identified — working with Dr. Charly to resolve</div>
+            <div class="ins-item" style="color:var(--gold)"><span class="dot">→</span>Bills cannot yet be sent until Office Ally is fixed — in progress</div>
+          </div>
+        </div>
+        <div class="ins-card" style="margin-top:1rem">
+          <div class="ins-card-header" style="background:var(--gold);color:var(--navy)">
+            <span>Des Peres — PI Recovery</span>
+          </div>
+          <div class="ins-card-body">
+            <div class="ins-item"><span class="dot">→</span>Training paused Feb due to doctor change</div>
+            <div class="ins-item"><span class="dot">→</span>Niki recovered $8K+ in PI since December</div>
+            <div class="ins-item"><span class="dot">→</span>$8K additional in checks arriving next few weeks ✅</div>
+            <div class="ins-item"><span class="dot">→</span>March: resume staff training + cash collections systems</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P&L PLACEHOLDER -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💹</div>
+      <div class="section-title">P&L — February 2026</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-4" style="margin-bottom:1rem">
+      <div class="kpi-card pending-card">
+        <span class="pending-badge">Pending</span>
+        <div class="kpi-value">—</div>
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-sub">P&L not yet finalized</div>
+      </div>
+      <div class="kpi-card pending-card">
+        <span class="pending-badge">Pending</span>
+        <div class="kpi-value">—</div>
+        <div class="kpi-label">Total Expenses</div>
+        <div class="kpi-sub">P&L not yet finalized</div>
+      </div>
+      <div class="kpi-card pending-card">
+        <span class="pending-badge">Pending</span>
+        <div class="kpi-value">—</div>
+        <div class="kpi-label">Net Profit / Loss</div>
+        <div class="kpi-sub">P&L not yet finalized</div>
+      </div>
+      <div class="kpi-card pending-card">
+        <span class="pending-badge">Pending</span>
+        <div class="kpi-value">—</div>
+        <div class="kpi-label">Profit Margin</div>
+        <div class="kpi-sub">P&L not yet finalized</div>
+      </div>
+    </div>
+    <div class="alert info"><span class="alert-icon">📌</span>Once the February P&L is finalized, update this section with: total revenue, total expenses, net profit/loss, margin %, and a department-by-department revenue breakdown.</div>
+  </div>
+
+  <!-- VTO SCORECARD FEB UPDATE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <div class="section-title">VTO Scorecard — Where We Stand (as of 2/23)</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header purple">📊 &nbsp;Q1 Rocks — Updated Status</div>
+        <div class="panel-body">
+          <div style="display:flex;gap:0.5rem;font-size:0.65rem;color:var(--slate2);font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:0 0.8rem;margin-bottom:0.5rem">
+            <span style="flex:1">Rock</span>
+            <span style="width:55px;text-align:center">Goal</span>
+            <span style="width:65px;text-align:center">As of 2/23</span>
+            <span style="width:60px;text-align:right">Delta</span>
+          </div>
+          <div class="rock-row"><span class="rock-name">Wholesale Supplement Orders</span><span class="rock-target">13</span><span class="rock-current" style="color:var(--red)">3</span><span class="rock-delta bad">-6 vs pace</span></div>
+          <div class="rock-row"><span class="rock-name">Net New Patients (175 goal)</span><span class="rock-target">175</span><span class="rock-current" style="color:var(--red)">10</span><span class="rock-delta bad">-111 vs pace</span></div>
+          <div class="rock-row"><span class="rock-name">Net New Clinics</span><span class="rock-target">25</span><span class="rock-current" style="color:var(--gold)">5</span><span class="rock-delta bad">-12 vs pace</span></div>
+          <div class="rock-row"><span class="rock-name">Pro Forma Achieved</span><span class="rock-target">100%</span><span class="rock-current" style="color:var(--gold)">69%</span><span class="rock-delta warn">+0% vs pace</span></div>
+          <div class="rock-row"><span class="rock-name">VTO Completed</span><span class="rock-target">100%</span><span class="rock-current" style="color:var(--gold)">50%</span><span class="rock-delta bad">-19%</span></div>
+          <div class="rock-row"><span class="rock-name">ROBRA Lost Clinics</span><span class="rock-target">0</span><span class="rock-current" style="color:var(--red)">2</span><span class="rock-delta bad">+2 over goal</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-header navy">📈 &nbsp;Sales KPA — Feb Peak Weeks</div>
+          <div class="panel-body">
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Brad — Prospect Connections</span><span class="progress-vals">39 week of 2/23 / Target: 40</span></div>
+              <div class="progress-track"><div class="progress-fill gold" style="width:97%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Brad — Demos Booked</span><span class="progress-vals">7 week of 2/23 / Target: 5</span></div>
+              <div class="progress-track"><div class="progress-fill green" style="width:100%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Alex — Demos Completed</span><span class="progress-vals">5 week of 2/23 / Target: 3</span></div>
+              <div class="progress-track"><div class="progress-fill green" style="width:100%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-header"><span class="progress-label">Alex — Net New Clinics</span><span class="progress-vals">1 week of 2/23 / Target: 2</span></div>
+              <div class="progress-track"><div class="progress-fill gold" style="width:50%"></div></div>
+            </div>
+            <div class="progress-row" style="margin-bottom:0">
+              <div class="progress-header"><span class="progress-label">Alex — Wholesale Supplement Orders</span><span class="progress-vals">2 week of 2/23</span></div>
+              <div class="progress-track"><div class="progress-fill teal" style="width:40%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1rem">
+          <div class="panel-header purple">💊 &nbsp;PAATH Labor Costs — Pending</div>
+          <div class="panel-body">
+            <div class="kpi-card pending-card" style="margin-bottom:0">
+              <span class="pending-badge">Pending Entry</span>
+              <div class="kpi-value">—</div>
+              <div class="kpi-label">February Labor Costs</div>
+              <div class="kpi-sub">Required to calculate ROI and cost per NP scheduled for all clinics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARCH PRIORITIES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🚀</div>
+      <div class="section-title">March 2026 — Action Items</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="three-col">
+      <div>
+        <div class="strategy-card gold">
+          <div class="strategy-top"><div class="strategy-title">🔍 Zenyth Show Rate — Root Cause</div><div class="strategy-owner">Becky</div></div>
+          <div class="strategy-body">Debrief with Zenyth team. Compare Jan vs Feb confirmation logs. Was the follow-up cadence different? Adjust protocol before March bookings begin.</div>
+        </div>
+        <div class="strategy-card teal">
+          <div class="strategy-top"><div class="strategy-title">📊 Confirm Feb Data</div><div class="strategy-owner">All</div></div>
+          <div class="strategy-body">Enter Feb labor costs in all clinic trackers. Verify and finalize care plan revenue — note: not all care plan data has been updated yet across clinics.</div>
+        </div>
+      </div>
+      <div>
+        <div class="strategy-card green">
+          <div class="strategy-top"><div class="strategy-title">💵 Track Custom $100K+ in EOBs</div><div class="strategy-owner">Carole</div></div>
+          <div class="strategy-body">Payments arriving 15-30 days from end of Feb. Monitor incoming EOBs, flag any denials immediately. Report total collected by March 15.</div>
+        </div>
+        <div class="strategy-card gold">
+          <div class="strategy-top"><div class="strategy-title">⚖️ Close Des Peres $8K PI</div><div class="strategy-owner">Carole / Niki</div></div>
+          <div class="strategy-body">Confirm receipt timeline on incoming checks. Resume staff training and cash collections systems in March.</div>
+        </div>
+      </div>
+      <div>
+        <div class="strategy-card red">
+          <div class="strategy-top"><div class="strategy-title">🔌 Fix Zenyth Office Ally</div><div class="strategy-owner">Carole</div></div>
+          <div class="strategy-body">VA + Medicare billed and ready — blocked by Office Ally issue. Resolve with Dr. Charly ASAP to unlock billing pipeline.</div>
+        </div>
+        <div class="strategy-card gold">
+          <div class="strategy-top"><div class="strategy-title">📋 Made Ya Skinny — Jan Review</div><div class="strategy-owner">Account Manager</div></div>
+          <div class="strategy-body">Active client with 0 conversions in January. Review account setup, outreach approach, and target audience fit. Determine what's blocking pitches from happening.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-feb -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
